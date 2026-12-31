@@ -58,9 +58,33 @@ test('footer exposes contact details and all standard legal pages', async () => 
   }
 });
 
+test('service dropdown links to four complete detailed service pages', async () => {
+  const home = await readFile(resolve(root, 'index.html'), 'utf8');
+  const services = [
+    ['ai-development.html', 'AI Development'],
+    ['ai-media-voice.html', 'AI Media'],
+    ['ai-agents-automation.html', 'AI Agents'],
+    ['done-for-you.html', 'Done-For-You']
+  ];
+  for (const [page, title] of services) {
+    assert.match(home, new RegExp(`href="${page.replace('.', '\\.')}"`));
+    const html = await readFile(resolve(root, page), 'utf8');
+    assert.match(html, new RegExp(title));
+    for (const marker of ['service-hero', 'capability-grid', 'process-grid', 'faq-grid', 'service-cta', 'legal-footer']) {
+      assert.match(html, new RegExp(marker));
+    }
+    assert.match(html, /512-503-8921/);
+    assert.match(html, /support@theaielite\.com/);
+  }
+});
+
 test('every local page link resolves and legal pages contain no template placeholders', async () => {
   const pages = [
     'index.html',
+    'ai-development.html',
+    'ai-media-voice.html',
+    'ai-agents-automation.html',
+    'done-for-you.html',
     'privacy.html',
     'terms.html',
     'refund-policy.html',
