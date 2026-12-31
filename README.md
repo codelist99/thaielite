@@ -12,7 +12,7 @@ Open `http://localhost:4173`.
 
 ## Included
 
-- Luxury black, navy, gold, cyan, and purple visual system
+- Luxury black, navy, vibrant orange, cyan, and purple visual system
 - Responsive desktop and mobile navigation
 - AI service, education, and done-for-you solution sections
 - Detailed pages for AI Development, AI Media & Voice, AI Agents & Automation, and Done-For-You Solutions

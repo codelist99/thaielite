@@ -40,6 +40,20 @@ test('page has a working quote form and responsive navigation hooks', async () =
   assert.match(styles, /@media \(max-width: 560px\)/);
 });
 
+test('sitewide interface accents use the vibrant orange palette', async () => {
+  const [styles, legalStyles, serviceStyles] = await Promise.all([
+    readFile(resolve(root, 'styles.css'), 'utf8'),
+    readFile(resolve(root, 'legal.css'), 'utf8'),
+    readFile(resolve(root, 'service-pages.css'), 'utf8')
+  ]);
+  assert.match(styles, /--gold: #ff6a00/);
+  assert.match(legalStyles, /#ff7a1a/);
+  assert.match(serviceStyles, /--accent: #ff6a00; --accent-rgb: 255, 106, 0/);
+  for (const legacyColor of ['#ffc83d', '#f2a91d', '#fbb622', '#ffe100', '#ffc900']) {
+    assert.doesNotMatch(`${styles}\n${legalStyles}\n${serviceStyles}`, new RegExp(legacyColor, 'i'));
+  }
+});
+
 test('footer exposes contact details and all standard legal pages', async () => {
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
   assert.match(html, /href="tel:\+15125038921">512-503-8921/);

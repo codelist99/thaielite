@@ -1,7 +1,7 @@
 .service-detail { --accent: #38c8ff; --accent-rgb: 56, 200, 255; background: #040a12; }
 .service-detail.media-page { --accent: #b969ff; --accent-rgb: 185, 105, 255; }
 .service-detail.agents-page { --accent: #4ba3ff; --accent-rgb: 75, 163, 255; }
-.service-detail.dfy-page { --accent: #ffc83d; --accent-rgb: 255, 200, 61; }
+.service-detail.dfy-page { --accent: #ff6a00; --accent-rgb: 255, 106, 0; }
 .service-detail .site-header { position: sticky; top: 0; }
 .service-detail .main-nav .current-service { color: var(--accent); }
 .service-detail .main-nav > a::after, .service-detail .nav-dropdown > button::after { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
