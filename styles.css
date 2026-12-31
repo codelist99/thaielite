@@ -184,6 +184,8 @@ img { display: block; max-width: 100%; }
 .testimonial-card p { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 10px; }
 .testimonial-card p b { font-size: 11px; }
 .testimonial-card p span { width: 1px; height: 14px; background: #fff; }
+.results-disclosure { max-width: 960px; margin: 9px auto 0; color: #9aa8ba; font-size: 10px; line-height: 1.45; text-align: center; }
+.results-disclosure a { color: #f5c655; }
 
 .quote-section { margin-top: 13px; border-top: 1px solid rgba(89, 118, 151, .25); background: linear-gradient(90deg, #050b13, #091623 52%, #08121d); }
 .quote-inner { min-height: 244px; display: grid; grid-template-columns: 61% 39%; align-items: center; }
@@ -205,6 +207,8 @@ img { display: block; max-width: 100%; }
 .quote-form .button { width: 100%; min-height: 38px; margin-top: 2px; border-radius: 10px; }
 .form-message { display: none; margin: 0; color: #8dffc5; font-size: 12px; text-align: center; }
 .form-message.visible { display: block; }
+.form-legal { margin: 0; color: #9fafc2; font-size: 9px; line-height: 1.35; text-align: center; }
+.form-legal a { color: #f6ca59; }
 
 .stats { min-height: 97px; border-top: 1px solid #34465b; background: linear-gradient(180deg, #0c1725, #07101a); }
 .stats-inner { min-height: 97px; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; }
@@ -214,7 +218,21 @@ img { display: block; max-width: 100%; }
 .stats strong span { margin-right: 9px; color: var(--gold); font-style: normal; }
 .stats p { margin: 3px 0 0; font-size: 14px; }
 
-footer { padding: 22px; border-top: 1px solid #1b2a3d; color: #8390a1; background: #040910; text-align: center; font-size: 12px; }
+.legal-footer { border-top: 1px solid #263b53; color: #aab6c6; background: #030810; }
+.footer-grid { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1.25fr; gap: 42px; padding-block: 38px 28px; }
+.footer-grid > div:not(.footer-brand) { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.footer-grid h2 { margin: 4px 0 7px; color: #f4c755; font-family: Montserrat, sans-serif; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.footer-grid a { color: #bac5d3; font-size: 12px; text-decoration: none; }
+.footer-grid a:hover { color: #ffd25c; }
+.footer-brand img { width: 240px; height: 58px; object-fit: cover; }
+.footer-brand p { max-width: 330px; margin: 12px 0 0; font-size: 12px; line-height: 1.55; }
+.footer-disclaimer { padding: 17px 20px; border: 1px solid #25384f; border-radius: 10px; color: #93a0b2; background: #07111d; font-size: 10px; line-height: 1.55; text-align: center; }
+.footer-disclaimer strong { color: #d9e0e9; }
+.footer-bottom { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 11px; }
+.footer-bottom p { margin: 0; }
+.footer-bottom div { display: flex; gap: 10px; }
+.footer-bottom a { color: #aab6c6; text-decoration: none; }
+.footer-bottom a:hover { color: var(--gold); }
 
 .overview-modal { width: min(92vw, 620px); padding: 36px; border: 1px solid #f7c65a; border-radius: 20px; color: #fff; background: linear-gradient(145deg, #09192a, #050a11); box-shadow: 0 0 50px rgba(255, 191, 52, .34); }
 .overview-modal::backdrop { background: rgba(0, 0, 0, .82); backdrop-filter: blur(5px); }
@@ -264,6 +282,7 @@ footer { padding: 22px; border-top: 1px solid #1b2a3d; color: #8390a1; backgroun
   .stats-inner { grid-template-columns: repeat(2, 1fr); padding-block: 16px; gap: 18px 0; }
   .stats-inner > div:not(:last-child)::after { display: none; }
   .stats-inner > div:last-child { grid-column: 1 / -1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 560px) {
@@ -295,6 +314,8 @@ footer { padding: 22px; border-top: 1px solid #1b2a3d; color: #8390a1; backgroun
   .quote-arrow { display: none; }
   .stats strong { font-size: 23px; }
   .stats p { font-size: 12px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; padding-top: 30px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; padding-block: 18px; }
   .overview-modal { padding: 30px 20px; }
 }
 

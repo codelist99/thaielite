@@ -19,6 +19,8 @@ Open `http://localhost:4173`.
 - Interactive overview modal
 - Validated custom quote form interface
 - Locally hosted visual assets derived from the supplied approved design
+- Contact footer with click-to-call and email support
+- Privacy, terms, refund, earnings/results, cookie, accessibility, and contact pages
 
 ## Verification
 

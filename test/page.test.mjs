@@ -39,3 +39,42 @@ test('page has a working quote form and responsive navigation hooks', async () =
   assert.match(script, /menuButton.*addEventListener/s);
   assert.match(styles, /@media \(max-width: 560px\)/);
 });
+
+test('footer exposes contact details and all standard legal pages', async () => {
+  const html = await readFile(resolve(root, 'index.html'), 'utf8');
+  assert.match(html, /href="tel:\+15125038921">512-503-8921/);
+  assert.match(html, /href="mailto:support@theaielite\.com">support@theaielite\.com/);
+  for (const page of [
+    'privacy.html',
+    'terms.html',
+    'refund-policy.html',
+    'earnings-disclaimer.html',
+    'cookie-policy.html',
+    'accessibility.html',
+    'contact.html'
+  ]) {
+    assert.match(html, new RegExp(`href="${page.replace('.', '\\.')}["#]`));
+    await access(resolve(root, page));
+  }
+});
+
+test('every local page link resolves and legal pages contain no template placeholders', async () => {
+  const pages = [
+    'index.html',
+    'privacy.html',
+    'terms.html',
+    'refund-policy.html',
+    'earnings-disclaimer.html',
+    'cookie-policy.html',
+    'accessibility.html',
+    'contact.html'
+  ];
+  for (const page of pages) {
+    const html = await readFile(resolve(root, page), 'utf8');
+    assert.doesNotMatch(html, /\[(?:company|address|insert|state|date)[^\]]*\]/i);
+    const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/g)]
+      .map(match => match[1])
+      .filter(link => !/^(?:https?:|mailto:|tel:)/.test(link));
+    await Promise.all(localLinks.map(link => access(resolve(root, link))));
+  }
+});
